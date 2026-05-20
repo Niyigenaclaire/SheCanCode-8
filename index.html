@@ -9,69 +9,82 @@
 <body class="bg-gray-50">
   
   <!-- Navbar -->
-  <nav class="bg-blue-600 text-white p-4">
-    <div class="container mx-auto">
-      <h1 class="text-2xl font-bold">Student Event Dashboard</h1>
+  <nav class="bg-blue-600 text-white p-4 shadow-lg">
+    <div class="container mx-auto px-4">
+      <h1 class="text-xl sm:text-2xl md:text-3xl font-bold">Student Event Dashboard</h1>
     </div>
   </nav>
   
   <!-- Hero Section -->
-  <section class="bg-gray-100 py-8">
-    <div class="container mx-auto text-center">
-      <h2 class="text-3xl font-bold mb-2">Event Registration System</h2>
-      <p class="text-gray-600">Browse and register for upcoming events</p>
+  <section class="bg-gradient-to-r from-blue-500 to-purple-600 py-8 sm:py-12">
+    <div class="container mx-auto text-center px-4">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-white">Event Registration System</h2>
+      <p class="text-gray-100 text-sm sm:text-base">Browse and register for upcoming events</p>
     </div>
   </section>
   
   <!-- Statistics Panel -->
-  <section class="container mx-auto my-8">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="bg-white p-6 rounded-lg shadow">
-        <h3 class="text-gray-600 text-sm">Total Events</h3>
-        <p id="total-events" class="text-3xl font-bold">0</p>
+  <section class="container mx-auto my-6 sm:my-8 px-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h3 class="text-gray-600 text-sm uppercase tracking-wide">Total Events</h3>
+        <p id="total-events" class="text-3xl sm:text-4xl font-bold text-blue-600">0</p>
       </div>
-      <div class="bg-white p-6 rounded-lg shadow">
-        <h3 class="text-gray-600 text-sm">Total Registered</h3>
-        <p id="total-registered" class="text-3xl font-bold">0</p>
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+        <h3 class="text-gray-600 text-sm uppercase tracking-wide">Total Registered</h3>
+        <p id="total-registered" class="text-3xl sm:text-4xl font-bold text-green-600">0</p>
       </div>
-      <div class="bg-white p-6 rounded-lg shadow">
-        <h3 class="text-gray-600 text-sm">Available Seats</h3>
-        <p id="available-seats" class="text-3xl font-bold">0</p>
+      <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow sm:col-span-2 md:col-span-1">
+        <h3 class="text-gray-600 text-sm uppercase tracking-wide">Available Seats</h3>
+        <p id="available-seats" class="text-3xl sm:text-4xl font-bold text-purple-600">0</p>
       </div>
     </div>
   </section>
   
+  <!-- Search Filter -->
+  <div class="container mx-auto mb-4 px-4">
+    <input 
+      type="text" 
+      id="search-input" 
+      placeholder="Search events by title or category..."
+      class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+    />
+  </div>
+  
   <!-- Event Form Container -->
-  <section class="container mx-auto mb-8">
-    <form id="event-form" class="bg-white p-6 rounded-lg shadow">
-      <h3 class="text-xl font-bold mb-4">Add New Event</h3>
+  <section class="container mx-auto mb-8 px-4">
+    <form id="event-form" class="bg-white p-4 sm:p-6 md:p-8 rounded-lg shadow-md">
+      <h3 class="text-xl sm:text-2xl font-bold mb-4 text-gray-800">Add New Event</h3>
       
       <div class="mb-4">
-        <label class="block text-gray-700 mb-2">Event Title</label>
+        <label class="block text-gray-700 mb-2 font-semibold text-sm sm:text-base">Event Title</label>
         <input 
           type="text" 
           id="event-title" 
-          class="w-full p-2 border rounded"
+          class="w-full p-2 sm:p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter event title"
           required
         />
       </div>
       
       <div class="mb-4">
-        <label class="block text-gray-700 mb-2">Category</label>
+        <label class="block text-gray-700 mb-2 font-semibold text-sm sm:text-base">Category</label>
         <input 
           type="text" 
           id="event-category" 
-          class="w-full p-2 border rounded"
+          class="w-full p-2 sm:p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter category"
           required
         />
       </div>
       
       <div class="mb-4">
-        <label class="block text-gray-700 mb-2">Total Seats</label>
+        <label class="block text-gray-700 mb-2 font-semibold text-sm sm:text-base">Total Seats</label>
         <input 
           type="number" 
           id="event-seats" 
-          class="w-full p-2 border rounded"
+          class="w-full p-2 sm:p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Enter number of seats"
           min="1"
           required
         />
@@ -79,7 +92,7 @@
       
       <button 
         type="submit" 
-        class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+        class="w-full sm:w-auto bg-blue-600 text-white px-6 py-2 sm:py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold"
       >
         Add Event
       </button>
@@ -87,8 +100,8 @@
   </section>
   
   <!-- Events Grid Container -->
-  <section class="container mx-auto mb-8">
-    <div id="events-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <section class="container mx-auto mb-8 px-4">
+    <div id="events-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       <!-- Event cards will be dynamically inserted here -->
     </div>
   </section>
